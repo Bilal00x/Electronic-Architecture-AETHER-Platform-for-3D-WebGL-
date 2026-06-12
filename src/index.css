@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #5c1010;
+  --color-ink: #701818;
+  --color-plasma: #1a0202;
+  --color-aurora: #1a0202;
+  --color-cyan: #1a0202;
+  --color-amber: #1a0202;
+  --font-display: 'Clash Display', 'Space Grotesk', sans-serif;
+}
+
+@font-face {
+  font-family: 'Clash Display';
+  src: url('https://fonts.cdnfonts.com/s/64402/ClashDisplay-Variable.woff') format('woff');
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  background: #5c1010;
+  color: #1a0202;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}
+
+canvas {
+  touch-action: none;
+}
+
+::selection {
+  background: #000000;
+  color: #d93030;
+}
+
+.font-display {
+  font-family: 'Clash Display', 'Space Grotesk', sans-serif;
+}
+
+.text-glow {
+  text-shadow: 0 0 15px rgba(26, 2, 2, 0.3);
+}
+
+.grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #e85050; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#000000, #8b0000); border-radius: 4px; }
